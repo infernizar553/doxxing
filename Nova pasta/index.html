@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Central de Segurança</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: url("bg.jpg") center/cover no-repeat;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: 380px;
+  background: #0f172a;
+  color: #e5e7eb;
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+  animation: fadeIn .8s ease;
+}
+
+h1 {
+  margin-top: 0;
+  color: #ef4444;
+  font-size: 20px;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.warning {
+  background: #7f1d1d;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #dc2626;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #b91c1c;
+}
+
+.reveal {
+  display: none;
+  margin-top: 15px;
+  background: #022c22;
+  color: #a7f3d0;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+  <div class="card">
+    <h1>⚠️ Atividade suspeita detectada</h1>
+    <p>Detectamos acessos não autorizados associados ao seu dispositivo.</p>
+
+    <div class="warning">
+      A não confirmação imediata poderá resultar em bloqueio temporário.
+    </div>
+
+    <button onclick="ativar()">Confirmar agora</button>
+
+    <div class="reveal" id="reveal">
+      😈 Pegadinha!<br>
+      Isso é apenas uma simulação visual.<br>
+      <strong>Nunca clique em links suspeitos.</strong>
+    </div>
+  </div>
+</div>
+
+<audio id="som">
+  <source src="alert.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function ativar() {
+  document.getElementById("som").play();
+  document.getElementById("reveal").style.display = "block";
+}
+</script>
+</body>
+</html>
